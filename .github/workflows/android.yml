@@ -14,6 +14,11 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Test vector contours
+        run: |
+          mkdir -p test-out
+          javac -d test-out app/src/main/java/de/lasertrace/mobile/Contours.java tests/ContourTest.java
+          java -cp test-out ContourTest
       - run: gradle :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
